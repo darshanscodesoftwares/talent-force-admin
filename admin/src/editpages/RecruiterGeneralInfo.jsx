@@ -222,6 +222,18 @@ export default function RecruiterGeneralInfo() {
 
         <div className="recruitergeneralinfo-row">
           <div className="recruitergeneralinfo-field">
+            <label htmlFor="recruiter-school-board">School Board</label>
+            <input
+              id="recruiter-school-board"
+              type="text"
+              value={school_profile?.school_board || "N/A"}
+              readOnly
+            />
+          </div>
+        </div>
+
+        <div className="recruitergeneralinfo-row">
+          <div className="recruitergeneralinfo-field">
             <label className="recruitergeneralinfo-label-row">
               School Affiliation / Recognition Letter
               {formattedRecruiter?.isAdminVerified &&

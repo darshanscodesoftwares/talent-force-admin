@@ -628,6 +628,7 @@ export const jobPostFilterRoutes = {
   "Experience": "/dashboard/job-post-filter/experience",
   "Compartment Level": "/dashboard/job-post-filter/compartment",
   "Education Qualification": "/dashboard/job-post-filter/education",
+  "School Board": "/dashboard/job-post-filter/school-board",
   "Expected Salary": "/dashboard/job-post-filter/salary",
   // "Pincode": "/dashboard/job-post-filter/pincode",
   // "Number Of Opening": "/dashboard/job-post-filter/openings",
@@ -670,6 +671,12 @@ export const jobPostSearchPages = [
     id: 5,
     specifications: "Education Qualification",
     postedOn: "13 April 2025",
+    createdBy: "Admin",
+  },
+  {
+    id: "school-board",
+    specifications: "School Board",
+    postedOn: "—",
     createdBy: "Admin",
   },
   // {

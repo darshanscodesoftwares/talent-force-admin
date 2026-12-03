@@ -221,3 +221,22 @@
   border-radius: 50%; /* circular */
   object-fit: cover; /* keeps aspect ratio */
 }
+
+.generalinfo-work-experience {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.generalinfo-work-experience h3 {
+  margin: 0;
+  color: #334155;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.generalinfo-work-experience p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}

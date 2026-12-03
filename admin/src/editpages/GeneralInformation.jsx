@@ -34,6 +34,8 @@ export default function GeneralInformation() {
 
   if (loading) return <p className="loading-text">Loading...</p>;
 
+  const workExperience = profile.fullProfile?.work_experience ?? [];
+
   // Word files have no built-in viewer in the browser, so open them with Microsoft's online viewer
   const resumeFileName = profile.resume
     ? decodeURIComponent(profile.resume.split("/").pop())
@@ -156,6 +158,33 @@ export default function GeneralInformation() {
             <input type="text" value={profile.city || ""} readOnly />
           </div>
         </div>
+
+        <section className="generalinfo-work-experience" aria-labelledby="seeker-work-experience">
+          <h3 id="seeker-work-experience">Work Experience</h3>
+          {workExperience.length === 0 && <p>No work experience available.</p>}
+          {workExperience.map((entry) => (
+            <div className="generalinfo-row" key={entry.id}>
+              <div className="generalinfo-field">
+                <label htmlFor={`experience-school-${entry.id}`}>School Name</label>
+                <input
+                  id={`experience-school-${entry.id}`}
+                  type="text"
+                  value={entry.school_name || "N/A"}
+                  readOnly
+                />
+              </div>
+              <div className="generalinfo-field">
+                <label htmlFor={`experience-board-${entry.id}`}>School Board</label>
+                <input
+                  id={`experience-board-${entry.id}`}
+                  type="text"
+                  value={entry.seeker_school_board || "N/A"}
+                  readOnly
+                />
+              </div>
+            </div>
+          ))}
+        </section>
 
         {/* Resume */}
         <div className="generalinfo-row-resume">

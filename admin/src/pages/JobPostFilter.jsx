@@ -1,14 +1,24 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { BiSolidEdit } from "react-icons/bi";
 import { AiOutlineDelete } from "react-icons/ai";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import "./JobPostFilter.css";
+import { SchoolBoardContext } from "../UseContexts/RecruiterUseContext/JobPostContext/SchoolBoardContext.jsx";
 import { jobPostSearchPages, jobPostFilterRoutes } from "../data/contentData.js";
 import { JobPostLoader } from "../Loader/Loader.jsx"
 
 export default function JobPostFilter() {
   const navigate = useNavigate();
+  const { boards } = useContext(SchoolBoardContext);
+  const firstBoardDate = boards[0]?.created_at;
+  const schoolBoardPostedOn = firstBoardDate
+    ? new Date(firstBoardDate).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
+    : "—";
   const [filterList, setFilterList] = useState(jobPostSearchPages);
   const [hiddenRows, setHiddenRows] = useState([]);
   const [loading, setLoading] = useState(true)
@@ -63,7 +73,7 @@ export default function JobPostFilter() {
                     className={hiddenRows.includes(filter.id) ? "hidden-row" : ""}
                   >
                     <td>{filter.specifications}</td>
-                    <td>{filter.postedOn}</td>
+                    <td>{filter.specifications === "School Board" ? schoolBoardPostedOn : filter.postedOn}</td>
                     <td>{filter.createdBy}</td>
                     <td className="jobpostfilter-actions">
                       {/* <button

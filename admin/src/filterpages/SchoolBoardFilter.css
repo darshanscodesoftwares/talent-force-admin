@@ -1,0 +1,52 @@
+.school-board-back-link,
+.school-board-back-link:hover {
+  text-decoration: none;
+}
+
+.school-board-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.school-board-form input {
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #c7d0dc;
+  border-radius: 6px;
+}
+
+.enddateeditmodal-content.school-board-edit-dialog {
+  box-sizing: border-box;
+  margin: auto;
+  width: min(390px, calc(100% - 32px));
+  border: 0;
+}
+
+.school-board-edit-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.school-board-edit-dialog .enddateeditmodal-body input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.school-board-save-error {
+  margin-top: 12px;
+  color: #b42318;
+}
+
+.school-board-form .school-board-add-cancel {
+  height: 37px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #e9e9e9;
+}
+
+.school-board-form .school-board-add-cancel:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

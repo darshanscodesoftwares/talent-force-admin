@@ -50,6 +50,8 @@ import JobPostSubjectFilter from "./filterpages/JobPostSubject.jsx";
 import JobPostExpectedSalary from "./filterpages/JobPostExpectedSalary.jsx";
 import JobPostCompartmentLevel from "./filterpages/JobPostCompartmentLevel.jsx";
 import JobPostEducationQualification from "./filterpages/JobPostEducationQualification.jsx";
+import SchoolBoardFilter from "./filterpages/SchoolBoardFilter.jsx";
+import SchoolBoardProvider from "./UseContexts/RecruiterUseContext/JobPostContext/SchoolBoardContext.jsx";
 import WorkTypeFilter from "./filterpages/WorkTypeFilter.jsx";
 import JobPostEndDateFilter from "./filterpages/JobPostEndDateFilter.jsx";
 import JobPostJobRoleFilter from "./filterpages/JobPostJobRole.jsx";
@@ -105,7 +107,14 @@ const App = () => {
 
             {/* main pages */}
             <Route path="home-banner" element={<HomeBanner />} />
-            <Route path="job-post-filter" element={<JobPostFilter />} />
+            <Route
+              path="job-post-filter"
+              element={
+                <SchoolBoardProvider>
+                  <JobPostFilter />
+                </SchoolBoardProvider>
+              }
+            />
             <Route path="recruiter-profile" element={<RecruiterProfile />} />
             <Route path="seeker-profile" element={<SeekerProfile />} />
             <Route
@@ -240,6 +249,14 @@ const App = () => {
             <Route
               path="job-post-filter/education"
               element={<JobPostEducationQualification />}
+            />
+            <Route
+              path="job-post-filter/school-board"
+              element={
+                <SchoolBoardProvider>
+                  <SchoolBoardFilter />
+                </SchoolBoardProvider>
+              }
             />
             <Route
               path="job-post-filter/worktype"
