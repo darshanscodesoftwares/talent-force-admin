@@ -1,4 +1,4 @@
-import { createElement, useState } from "react";
+import { createElement, Fragment, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { IoClose, IoMenu } from "react-icons/io5";
 import { SlLogout } from "react-icons/sl";
@@ -9,6 +9,9 @@ import { useAdminSession } from "../auth/adminSession";
 import adminLogo from "../assets/adminlogo.png";
 import LogoutModal from "../editpages/LogoutModal";
 import "./Sidebar.css";
+
+const staffManagementItem = menuGroups.flatMap(({ items }) => items)
+  .find(({ key }) => key === "staff_management");
 
 export default function Sidebar({ collapsed, onToggle }) {
   const navigate = useNavigate();
@@ -39,21 +42,41 @@ export default function Sidebar({ collapsed, onToggle }) {
         </button>
         <img src={adminLogo} alt="HireEzee" className="sidebar-logo" />
         {menuGroups.map(({ label, items }) => {
-          const allowed = items.filter(({ key }) => canAccess(admin, key));
-          if (!allowed.length) return null;
+          const allowed = items.filter(({ key }) => key !== "staff_management" && canAccess(admin, key));
           return (
-            <div className="sidebar-section" key={label}>
-              <p className="section-title">{label.toUpperCase()}</p>
-              <ul>
-                {allowed.map(({ key, label: text, path, icon: Icon }) => (
-                  <li key={key}>
-                    <NavLink to={path} end={key === "dashboard"} className="nav-link" aria-label={text}>
-                      {createElement(Icon, { className: "icon", "aria-hidden": true })} {text}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <Fragment key={label}>
+              {allowed.length > 0 && (
+                <div className="sidebar-section">
+                  <p className="section-title">{label.toUpperCase()}</p>
+                  <ul>
+                    {allowed.map(({ key, label: text, path, icon: Icon }) => (
+                      <li key={key}>
+                        <NavLink to={path} end={key === "dashboard"} className="nav-link" aria-label={text}>
+                          {createElement(Icon, { className: "icon", "aria-hidden": true })} {text}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {label === "General" && staffManagementItem && canAccess(admin, staffManagementItem.key) && (
+                <div className="sidebar-section">
+                  <p className="section-title">USER MANAGEMENT</p>
+                  <ul>
+                    <li>
+                      <NavLink
+                        to={staffManagementItem.path}
+                        className="nav-link"
+                        aria-label={staffManagementItem.label}
+                      >
+                        {createElement(staffManagementItem.icon, { className: "icon", "aria-hidden": true })}
+                        {staffManagementItem.label}
+                      </NavLink>
+                    </li>
+                  </ul>
+                </div>
+              )}
+            </Fragment>
           );
         })}
         <div className="sidebar-section">

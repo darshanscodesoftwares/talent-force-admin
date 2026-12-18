@@ -102,10 +102,17 @@
   padding-left: 40px;
 }
 
+.login-form .input-wrapper input.has-visibility-toggle {
+  padding-right: 40px;
+}
+
 /* ====== Eye Icon (Show/Hide Password) ====== */
 .eye-icon {
   position: absolute;
   right: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: #666;
   font-size: 18px;
   cursor: pointer;
@@ -116,6 +123,15 @@
 
 .eye-icon:hover {
   color: #ff750c;
+}
+
+.eye-icon:focus-visible {
+  outline: 2px solid #ff750c;
+  outline-offset: 3px;
+}
+
+.eye-icon:disabled {
+  cursor: not-allowed;
 }
 
 /* ====== Submit Button ====== */

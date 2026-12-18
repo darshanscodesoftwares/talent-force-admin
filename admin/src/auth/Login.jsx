@@ -15,6 +15,7 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [passkey, setPasskey] = useState("");
+  const [showPasskey, setShowPasskey] = useState(false);
   const [requiresPasskey, setRequiresPasskey] = useState(false);
   const [checkingChallenge, setCheckingChallenge] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -137,7 +138,8 @@ const Login = () => {
                     <GoLock className="input-icon" />
                     <input
                       id="super-admin-passkey"
-                      type="password"
+                      className="has-visibility-toggle"
+                      type={showPasskey ? "text" : "password"}
                       value={passkey}
                       onChange={(e) => setPasskey(e.target.value)}
                       placeholder="Enter super admin passkey"
@@ -146,6 +148,16 @@ const Login = () => {
                       required
                       autoFocus
                     />
+                    <button
+                      type="button"
+                      className="eye-icon"
+                      aria-label={showPasskey ? "Hide passkey" : "Show passkey"}
+                      title={showPasskey ? "Hide passkey" : "Show passkey"}
+                      onClick={() => setShowPasskey((visible) => !visible)}
+                      disabled={loading}
+                    >
+                      {showPasskey ? <PiEyeSlashBold /> : <PiEyeBold />}
+                    </button>
                   </div>
                 </div>
 
