@@ -15,7 +15,7 @@ const HomeBannerRecruiterProvider = ({ children }) => {
   const fetchBanners = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(API_URL);
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/admin/recruiter-banners`);
 
       // Always add timestamp to bust cache
       const bannerData = (res.data?.data || []).map((b) => ({

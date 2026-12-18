@@ -9,7 +9,8 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { FaUserCircle, FaSchool, FaAndroid, FaApple } from "react-icons/fa";
+import { FaUserCircle, FaAndroid, FaApple } from "react-icons/fa";
+import SchoolImage from "../components/SchoolImage";
 import { HiMiniBriefcase } from "react-icons/hi2";
 
 import { MdPeopleAlt } from "react-icons/md";
@@ -29,10 +30,10 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
   // ---- ALL HOOKS MUST BE AT TOP ---- //
-  const { seekers, loading: seekerLoading } = useContext(SeekerProfileContext);
-  const { recruiters, loading: recruiterLoading } = useContext(
+  const { seekers = [], loading: seekerLoading } = useContext(SeekerProfileContext) || {};
+  const { recruiters = [], loading: recruiterLoading } = useContext(
     RecruiterProfileContext
-  );
+  ) || {};
 
   const {
     graphData,
@@ -465,15 +466,11 @@ const Dashboard = () => {
                   >
                     <td>
                       <div className="recruiter-school-cell">
-                        {rec.schoolImage ? (
-                          <img
-                            src={rec.schoolImage}
-                            alt={rec.schoolName}
-                            className="school-logo"
-                          />
-                        ) : (
-                          <FaSchool className="school-logo" />
-                        )}
+                        <SchoolImage
+                          src={rec.schoolImage}
+                          alt={rec.schoolName}
+                          className="school-logo"
+                        />
 
                         <div className="recruiter-school-info">
                           <div className="school-name">{rec.schoolName}</div>

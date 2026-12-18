@@ -25,6 +25,7 @@ export default function SubscriptionPlan() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedSub, setSelectedSub] = useState(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const { metrics } = useDashboardMetrics();
 
   if (loading) return <SubscriptionPlanLoader />;
   if (error) return <p>Error loading subscriptions: {error}</p>;
@@ -34,7 +35,6 @@ export default function SubscriptionPlan() {
     setIsModalOpen(true);
   };
 
-  const { metrics, loadingMetrics, errorMetrics } = useDashboardMetrics();
 
   return (
     <>

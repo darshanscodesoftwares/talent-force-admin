@@ -1,3 +1,4 @@
+import { adminRequest } from "../auth/adminApi";
 import React, { useContext, useState, useEffect } from "react";
 import { SubscribedContext } from "../UseContexts/RecruiterUseContext/SubscribedContext/SubscribedRecruiterContext";
 import { RecruiterSubscriptionContext } from "../UseContexts/GeneralUseContext/RecruiterSubscriptionContext/RecruiterSubscriptionContext.jsx";
@@ -140,7 +141,14 @@ const SubscribedRecruiterList = () => {
     setIsModalOpen(true);
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
+    try {
+      await adminRequest("/admin/export-permission/subscribed_recruiters");
+    } catch (error) {
+      toast.error(error.message);
+      return;
+    }
+
     // If no recruiters selected, download all filtered recruiters (bulk download)
     const dataToExport = selectedRecruiters.length === 0
       ? filteredRecruiters

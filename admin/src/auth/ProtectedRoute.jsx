@@ -1,40 +1,23 @@
-import React, { useEffect } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAdminSession } from "./adminSession";
+import { canAccess, firstAllowedPage, routeFeature } from "./adminMenu";
 
-const SESSION_DURATION_MS = 60 * 60 * 1000; // 1 hour
+export default function ProtectedRoute({ children }) {
+  const { admin, pending } = useAdminSession();
+  const { pathname } = useLocation();
+  if (pending) return <p role="status">Checking admin session...</p>;
+  if (!admin) return <Navigate to="/" replace />;
 
-const clearSession = () => {
-  localStorage.removeItem("authToken");
-  localStorage.removeItem("authTokenIssuedAt");
-};
-
-const ProtectedRoute = ({ children }) => {
-  const navigate = useNavigate();
-  const token = localStorage.getItem("authToken");
-  const issuedAt = Number(localStorage.getItem("authTokenIssuedAt"));
-  const isExpired = !issuedAt || Date.now() - issuedAt >= SESSION_DURATION_MS;
-
-  // Auto-logout the moment 1 hour is reached, even if the admin never navigates
-  useEffect(() => {
-    if (!token || isExpired) return;
-
-    const remainingMs = SESSION_DURATION_MS - (Date.now() - issuedAt);
-    const timer = setTimeout(() => {
-      clearSession();
-      toast.info("Session expired. Please sign in again.");
-      navigate("/", { replace: true });
-    }, remainingMs);
-
-    return () => clearTimeout(timer);
-  }, [token, issuedAt, isExpired, navigate]);
-
-  if (!token || isExpired) {
-    clearSession();
-    return <Navigate to="/" replace />;
+  const page = pathname.toLowerCase().replace(/\/+$/, "");
+  const allowed = canAccess(admin, routeFeature(page));
+  const firstPage = firstAllowedPage(admin);
+  if (!allowed && page !== "/dashboard/no-access") {
+    if (page === "/dashboard") return <Navigate to={firstPage} replace />;
+    return <main className="p-6">
+      <h1>Access denied</h1>
+      <p>This page is not assigned to your account.</p>
+      <a href={firstPage}>Go to your first available page</a>
+    </main>;
   }
-
   return children;
-};
-
-export default ProtectedRoute;
+}

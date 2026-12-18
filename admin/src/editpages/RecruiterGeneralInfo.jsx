@@ -1,5 +1,5 @@
 import "./RecruiterGeneralInfo.css";
-import { FaSchool } from "react-icons/fa";
+import SchoolImage from "../components/SchoolImage";
 import { IoChevronBackOutline } from "react-icons/io5";
 import { MdClose } from "react-icons/md";
 import { MdEmail, MdPhone, MdCheckCircle } from "react-icons/md";
@@ -16,6 +16,8 @@ export default function RecruiterGeneralInfo() {
   const { recruiters, loading, error } = useRecruiterJobPosts();
   const [selectedJob, setSelectedJob] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [verificationUpdate, setVerificationUpdate] = useState(null);
+  const [savingVerification, setSavingVerification] = useState(false);
 
   // const { toggleBlockRecruiter, blockRecruitersList } = useContext(
   //   RecruiterProfileContext
@@ -39,6 +41,21 @@ export default function RecruiterGeneralInfo() {
   if (!recruiter) return <p>Recruiter not found.</p>;
 
   const { school_profile, stats, job_posts } = recruiter;
+  const recruiterId = Number(recruiter.recruiter_id);
+  const isVerified = verificationUpdate?.id === recruiterId
+    ? verificationUpdate.verified
+    : formattedRecruiter?.isAdminVerified ?? Boolean(recruiter.is_admin_verified);
+
+  const handleVerify = async () => {
+    setSavingVerification(true);
+    try {
+      if (await toggleVerifyRecruiter(recruiterId, isVerified)) {
+        setVerificationUpdate({ id: recruiterId, verified: !isVerified });
+      }
+    } finally {
+      setSavingVerification(false);
+    }
+  };
 
   const handleBack = () => {
     if (location.state?.from) {
@@ -107,21 +124,17 @@ export default function RecruiterGeneralInfo() {
 
       {/* Profile Icon */}
       <div className="recruitergeneralinfo-icon">
-        {school_profile?.school_image ? (
-          <img
-            src={school_profile.school_image}
-            alt={school_profile.school_name}
-            className="profile-icon"
-            style={{
-              width: "90px",
-              height: "90px",
-              borderRadius: "50%",
-              objectFit: "cover",
-            }}
-          />
-        ) : (
-          <FaSchool className="profile-icon" />
-        )}
+        <SchoolImage
+          src={school_profile?.school_image}
+          alt={school_profile?.school_name}
+          className="profile-icon"
+          style={{
+            width: "90px",
+            height: "90px",
+            borderRadius: "50%",
+            objectFit: "cover",
+          }}
+        />
       </div>
 
       {/* Form */}
@@ -199,7 +212,7 @@ export default function RecruiterGeneralInfo() {
           <div className="recruitergeneralinfo-field">
             <label className="recruitergeneralinfo-label-row">
               Udise Number
-              {formattedRecruiter?.isAdminVerified &&
+              {isVerified &&
                 school_profile?.udise_number && (
                   <MdCheckCircle className="recruitergeneralinfo-verified-tick" />
                 )}
@@ -236,7 +249,7 @@ export default function RecruiterGeneralInfo() {
           <div className="recruitergeneralinfo-field">
             <label className="recruitergeneralinfo-label-row">
               School Affiliation / Recognition Letter
-              {formattedRecruiter?.isAdminVerified &&
+              {isVerified &&
                 school_profile?.school_affiliation_letter && (
                   <MdCheckCircle className="recruitergeneralinfo-verified-tick" />
                 )}
@@ -258,24 +271,20 @@ export default function RecruiterGeneralInfo() {
             <button
               type="button"
               className={
-                formattedRecruiter?.isAdminVerified
+                isVerified
                   ? "verify-btn recruitergeneralinfo-verify-btn"
                   : "verify-btn verify-btn-unverify recruitergeneralinfo-verify-btn"
               }
-              onClick={() =>
-                toggleVerifyRecruiter(
-                  formattedRecruiter?.id,
-                  formattedRecruiter?.isAdminVerified
-                )
-              }
+              disabled={savingVerification}
+              onClick={handleVerify}
             >
-              {formattedRecruiter?.isAdminVerified ? "Verified" : "Unverified"}
+              {isVerified ? "Verified" : "Unverified"}
             </button>
           </div>
           <div className="recruitergeneralinfo-field">
             <label className="recruitergeneralinfo-label-row">
               Board Affiliation Certificate
-              {formattedRecruiter?.isAdminVerified &&
+              {isVerified &&
                 school_profile?.board_affiliation_certificate && (
                   <MdCheckCircle className="recruitergeneralinfo-verified-tick" />
                 )}

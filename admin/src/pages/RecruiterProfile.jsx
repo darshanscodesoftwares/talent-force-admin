@@ -1,7 +1,10 @@
+import { adminRequest } from "../auth/adminApi";
+import { useAdminSession } from "../auth/adminSession";
 import axios from "axios";
 import { IoIosPeople } from "react-icons/io";
 
-import { FaSchool, FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
+import SchoolImage from "../components/SchoolImage";
 import { HiCurrencyRupee } from "react-icons/hi2";
 import "./RecruiterProfile.css";
 import { useState, useEffect, useContext, useRef } from "react";
@@ -18,6 +21,12 @@ import ExtendSubscriptionModal from "../editpages/ExtendSubscriptionModal.jsx";
 import { FaAngleDown, FaAngleUp, FaUserCheck } from "react-icons/fa6";
 
 export default function RecruiterProfile() {
+  const { admin } = useAdminSession();
+  const canAssignPlan = admin?.role === "super_admin" || (
+    admin?.permissions
+      ? admin.permissions.recruiter_profile?.includes("create")
+      : admin?.menu_keys?.includes("recruiter_profile")
+  );
   // ✅ ALL HOOKS MUST BE AT THE TOP — ALWAYS
   const { recruiters, loading, softdelete, fetchRecruiters } = useContext(
     RecruiterProfileContext
@@ -259,7 +268,14 @@ export default function RecruiterProfile() {
     }
   }, [location.pathname]);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
+    try {
+      await adminRequest("/admin/export-permission/recruiter_profile");
+    } catch (error) {
+      toast.error(error.message);
+      return;
+    }
+
     // If no recruiters selected, download all filtered recruiters (bulk download)
     const dataToExport = selectedRecruiters.length === 0 ? filteredRecruiters : recruiters.filter((r) =>
       selectedRecruiters.includes(r.id)
@@ -588,7 +604,7 @@ export default function RecruiterProfile() {
 
                       <th>Pincode</th>
                       <th>Membership</th>
-                      <th>Assign Plan</th>
+                      {canAssignPlan && <th>Assign Plan</th>}
                       <th>Extend Day</th>
                       <th>Action</th>
                     </tr>
@@ -632,15 +648,11 @@ export default function RecruiterProfile() {
                         {/* School */}
                         <td>
                           <div className="recruiter-school-cell">
-                            {recruiter.schoolImage ? (
-                              <img
-                                src={recruiter.schoolImage}
-                                alt={recruiter.schoolName}
-                                className="school-logo"
-                              />
-                            ) : (
-                              <FaSchool className="school-logo" />
-                            )}
+                            <SchoolImage
+                              src={recruiter.schoolImage}
+                              alt={recruiter.schoolName}
+                              className="school-logo"
+                            />
 
                             <div className="recruiter-school-info">
                               {recruiter.current_plan?.is_extended && (
@@ -720,7 +732,8 @@ export default function RecruiterProfile() {
                           })()}
                         </td>
 
-                        <td onClick={(event) => event.stopPropagation()}>
+                        {canAssignPlan && <td onClick={(event) => event.stopPropagation()}>
+
                           <form
                             className="recruiterprofile-assign-plan"
                             onSubmit={(event) => handleAssignPlan(event, recruiter.id)}
@@ -751,7 +764,7 @@ export default function RecruiterProfile() {
                               {assigningPlans[recruiter.id] ? "Assigning…" : "Assign"}
                             </button>
                           </form>
-                        </td>
+                        </td>}
 
                         {/* Extend Day — Trial plan only */}
                         <td onClick={(e) => e.stopPropagation()}>

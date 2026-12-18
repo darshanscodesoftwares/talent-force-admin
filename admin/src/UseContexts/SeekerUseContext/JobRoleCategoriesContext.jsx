@@ -14,7 +14,7 @@ export const JobRoleCategoriesProvider = ({ children }) => {
   // fetch
   const fetchJobRoleCategories = async () => {
     try {
-      const res = await axios.get(API_URL);
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/admin/job-role-categories`);
       setJobRoleCategories(res.data.result || []);
     } catch (err) {
       console.error("Failed to fetch job role categories:", err);

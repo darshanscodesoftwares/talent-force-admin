@@ -37,7 +37,9 @@ const HomeBannerRecruiter = () => {
           {bannerList.length > 0 ? (
             bannerList.slice(0, 6).map((banner, index) => (
               <div className="homebanner-card" key={banner.id}>
-                <img src={banner.banner_image} alt="Banner" />
+                {banner.banner_image
+                  ? <img src={banner.banner_image} alt="Banner" />
+                  : <span className="no-banner-msg">Image unavailable</span>}
                 <p>Banner {index + 1}</p>
               </div>
             ))
@@ -79,11 +81,9 @@ const HomeBannerRecruiter = () => {
                         }
                       >
                         <td>
-                          <img
-                            src={banner.banner_image}
-                            alt="banner"
-                            className="homebanner-img"
-                          />
+                          {banner.banner_image
+                            ? <img src={banner.banner_image} alt="Banner" className="homebanner-img" />
+                            : <span className="no-banner-msg">Image unavailable</span>}
                         </td>
                         <td>{banner.postedOn || "—"}</td>
                         <td>{banner.createdBy || "—"}</td>

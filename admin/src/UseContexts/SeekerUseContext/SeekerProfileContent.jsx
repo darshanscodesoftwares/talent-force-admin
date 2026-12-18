@@ -1,3 +1,6 @@
+import { adminFetch } from "../../auth/adminApi";
+import { canAccess } from "../../auth/adminMenu";
+import { useAdminSession } from "../../auth/adminSession";
 // src/contexts/SeekerProfileContext.jsx
 import React, { createContext, useState, useEffect } from "react";
 import axios from "axios";
@@ -6,20 +9,17 @@ import { toast } from "react-toastify";
 export const SeekerProfileContext = createContext();
 
 export const SeekerProfileProvider = ({ children }) => {
+  const { admin } = useAdminSession();
   const [seekers, setSeekers] = useState([]);
   const [blockedUsers, setBlockedUsers] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const fetchSeekers = async () => {
+    if (!canAccess(admin, "seeker_profile")) return;
     try {
       setLoading(true);
-      const res = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/api/admin-user-details`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`, // 🔹 if token required
-          },
-        }
+      const res = await adminFetch(
+        `${import.meta.env.VITE_API_BASE_URL}/api/admin-user-details`
       );
 
       const data = await res.json();
@@ -176,11 +176,6 @@ export const SeekerProfileProvider = ({ children }) => {
         {
           user_id: id,
           action,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
         }
       );
     } catch (error) {
@@ -193,12 +188,7 @@ export const SeekerProfileProvider = ({ children }) => {
   const blockusersList = async () => {
     try {
       const res = await axios.get(
-        `${import.meta.env.VITE_API_BASE_URL}/api/admin-seeker-deactivate`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        }
+        `${import.meta.env.VITE_API_BASE_URL}/api/admin-seeker-deactivate`
       );
 
       if (res.data.status === "Success") {

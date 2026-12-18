@@ -741,7 +741,7 @@
 }
 
 .scroll-nav-left {
-  left: 252px; /* sidebar 240px + 12px gap */
+  left: calc(var(--sidebar-width, 280px) + 12px);
 }
 
 .scroll-nav-right {

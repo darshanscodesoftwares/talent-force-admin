@@ -4,6 +4,7 @@ import "./Header.css";
 
 const titleOverrides = {
   subject: "Specialization",
+  "user-role-management": "User Roles Management",
 };
 
 function Header() {

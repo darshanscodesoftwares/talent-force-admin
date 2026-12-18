@@ -1,3 +1,4 @@
+import { adminRequest } from "../auth/adminApi";
 import { useContext, useEffect, useRef, useState } from "react";
 import { SeekerProfileContext } from "../UseContexts/SeekerUseContext/SeekerProfileContent.jsx";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -55,11 +56,8 @@ export default function SeekerProfile() {
   useEffect(() => {
     const fetchUserCounts = async () => {
       try {
-        const token =
-          "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJwaG9uZSI6IjYzODQ1ODIwNjAiLCJpYXQiOjE3NTQ1NjYwNDgsImV4cCI6MTc4NjEwMjA0OH0.3iSWyeNJxfoYxU9QsQIuBIjd9xbO0OaE-CoWhbtPM4s";
         const response = await axios.get(
-          `${import.meta.env.VITE_API_BASE_URL}/api/admin-users-count-list`,
-          { headers: { Authorization: token } }
+          `${import.meta.env.VITE_API_BASE_URL}/api/admin-users-count-list`
         );
 
         if (response.data?.status === "Success" && response.data?.data) {
@@ -161,7 +159,14 @@ export default function SeekerProfile() {
     );
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
+    try {
+      await adminRequest("/admin/export-permission/seeker_profile");
+    } catch (error) {
+      toast.error(error.message);
+      return;
+    }
+
     // If no seekers selected, download all filtered seekers (bulk download)
     const dataToExport = selectedSeekers.length === 0 ? filteredSeekers : seekers.filter((s) => selectedSeekers.includes(s.id));
 

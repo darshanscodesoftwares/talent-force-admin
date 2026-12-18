@@ -1,3 +1,4 @@
+import { adminFetch } from "../../../auth/adminApi";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
@@ -14,7 +15,7 @@ export const DashboardMetricProvider = ({ children }) => {
     try {
       setLoadingMetrics(true);
 
-      const res = await fetch(API_URL);
+      const res = await adminFetch(API_URL);
       const data = await res.json();
 
       if (data.status === "Success" && data.data) {

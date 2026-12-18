@@ -17,7 +17,7 @@ const SubjectProvider = ({ children }) => {
   const fetchSubjects = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(API_URL);
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/admin/job-categories`);
 
       // Since API returns an array directly, just set it
       // setSubjects(res.data?.result || []);

@@ -1,5 +1,4 @@
 .sidebar {
-  width: 240px;
   background-color: #262d34 !important;
   min-height: 100vh;
   padding-top: 20px;
@@ -30,10 +29,6 @@
 .sidebar-toggle-btn:hover {
   background-color: #334155;
   color: #fff;
-}
-
-.sidebar.collapsed {
-  width: 72px;
 }
 
 .sidebar.collapsed .sidebar-toggle-btn {

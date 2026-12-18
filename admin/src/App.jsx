@@ -5,8 +5,8 @@ import "react-toastify/dist/ReactToastify.css";
 
 // auth
 import Login from "/src/auth/Login";
-import ForgotPassword from "/src/auth/ForgotPassword";
 import ProtectedRoute from "/src/auth/ProtectedRoute";
+import AdminDataProviders from "./AdminDataProviders";
 
 // layout
 import MainLayout from "/src/layout/MainLayout";
@@ -19,6 +19,7 @@ import RecruiterProfile from "/src/pages/RecruiterProfile";
 import SeekerProfile from "/src/pages/SeekerProfile";
 import SeekerSearchFilter from "/src/pages/SeekerSearchFilter";
 import SubscriptionPlan from "/src/pages/SubscriptionPlan";
+import UserRoleManagement from "./pages/UserRoleManagement";
 import Education from "./pages/Education.jsx";
 
 // education
@@ -92,18 +93,18 @@ const App = () => {
         <Routes>
           {/* Public route */}
           <Route path="/" element={<Login />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
 
           {/* Protected routes */}
           <Route
             path="/dashboard"
             element={
               <ProtectedRoute>
-                <MainLayout />
+                <AdminDataProviders><MainLayout /></AdminDataProviders>
               </ProtectedRoute>
             }
           >
             <Route index element={<Dashboard />} />
+            <Route path="no-access" element={<p>No admin pages are assigned to your account.</p>} />
 
             {/* main pages */}
             <Route path="home-banner" element={<HomeBanner />} />
@@ -153,6 +154,7 @@ const App = () => {
             <Route path="seeker-block-list" element={<SeekerBlockList />} />
 
             <Route path="subscription-plan" element={<SubscriptionPlan />} />
+            <Route path="user-role-management" element={<UserRoleManagement />} />
             <Route path="survey-question" element={<SurveyQuestion />} />
             <Route path="survey-analytics" element={<SurveyAnalytics />} />
             <Route path="referral-statistics" element={<ReferralStatistics />} />

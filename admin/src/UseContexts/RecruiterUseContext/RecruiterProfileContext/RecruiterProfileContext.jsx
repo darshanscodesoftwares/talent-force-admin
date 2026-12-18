@@ -1,4 +1,6 @@
 import React, { createContext, useState, useEffect } from "react";
+import { canAccess } from "../../../auth/adminMenu";
+import { useAdminSession } from "../../../auth/adminSession";
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -9,6 +11,7 @@ const API_URL = `${
 }/api/admin-recruiter-full-details`;
 
 export const RecruiterProfileProvider = ({ children }) => {
+  const { admin } = useAdminSession();
   const [recruiters, setRecruiters] = useState([]);
   const [loading, setLoading] = useState(true);
   const [blockedRecruiters, setBlockedRecruiters] = useState([]);
@@ -17,6 +20,7 @@ export const RecruiterProfileProvider = ({ children }) => {
   // Fetch Recruiter Profiles
   // ==========================
   const fetchRecruiters = async () => {
+    if (!canAccess(admin, "recruiter_profile")) return;
     try {
       setLoading(true);
 
@@ -173,20 +177,22 @@ export const RecruiterProfileProvider = ({ children }) => {
 
   // ✅ Verify / unverify recruiter (gates job posting on the backend)
   const toggleVerifyRecruiter = async (id, currentlyVerified) => {
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      toast.error("Invalid recruiter ID");
+      return false;
+    }
     const nextVerified = !currentlyVerified;
 
     try {
+      await axios.put(
+        `${import.meta.env.VITE_API_BASE_URL}/api/admin/recruiter-verify/${id}`,
+        { is_admin_verified: nextVerified }
+      );
+
       setRecruiters((prev) =>
         prev.map((r) =>
           r.id === id ? { ...r, isAdminVerified: nextVerified } : r
         )
-      );
-
-      await axios.put(
-        `${
-          import.meta.env.VITE_API_BASE_URL
-        }/api/admin/recruiter-verify/${id}`,
-        { is_admin_verified: nextVerified }
       );
 
       toast.success(
@@ -194,10 +200,11 @@ export const RecruiterProfileProvider = ({ children }) => {
           ? "Recruiter verified successfully"
           : "Recruiter marked as unverified"
       );
+      return true;
     } catch (error) {
       console.error("Verify toggle failed:", error);
       toast.error("Failed to update verification status");
-      fetchRecruiters();
+      return false;
     }
   };
 

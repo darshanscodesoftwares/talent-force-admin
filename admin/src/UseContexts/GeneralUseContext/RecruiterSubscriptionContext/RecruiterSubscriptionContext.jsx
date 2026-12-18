@@ -1,13 +1,17 @@
 import React, { createContext, useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { canAccess } from "../../../auth/adminMenu";
+import { useAdminSession } from "../../../auth/adminSession";
 
 export const RecruiterSubscriptionContext = createContext();
 
 const RECRUITERS_API = `${import.meta.env.VITE_API_BASE_URL}/api/admin-recruiter-full-details`;
+const SUBSCRIBERS_API = `${import.meta.env.VITE_API_BASE_URL}/api/admin-recruiter-subscribed-list`;
 const EXTEND_API = `${import.meta.env.VITE_API_BASE_URL}/api/admin/recruiter-extend-subscription`;
 
 const RecruiterSubscriptionProvider = ({ children }) => {
+  const { admin } = useAdminSession();
   const [recruiters, setRecruiters] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -16,7 +20,7 @@ const RecruiterSubscriptionProvider = ({ children }) => {
   const fetchRecruiters = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(RECRUITERS_API);
+      const res = await axios.get(canAccess(admin, "recruiter_profile") ? RECRUITERS_API : SUBSCRIBERS_API);
       setRecruiters(res.data?.data || []);
       setError(null);
     } catch (err) {

@@ -140,3 +140,23 @@
   background: #f1a96a;
   cursor: not-allowed;
 }
+
+.passkey-back-btn {
+  margin-top: 1rem;
+  padding: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+  font: inherit;
+}
+
+.passkey-back-btn:hover:not(:disabled) {
+  color: #ff750c;
+  text-decoration: underline;
+}
+
+.passkey-back-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
