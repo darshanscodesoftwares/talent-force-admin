@@ -1,0 +1,42 @@
+* {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+body.screenshot-protection-inactive #root {
+  visibility: hidden !important;
+}
+
+body.screenshot-protection-inactive::after {
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #111827;
+  color: #ffffff;
+  content: "Sensitive content is hidden while this window is inactive.";
+  font: 500 16px/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+
+@media print {
+  body > * {
+    display: none !important;
+  }
+
+  body::after {
+    display: none !important;
+  }
+}

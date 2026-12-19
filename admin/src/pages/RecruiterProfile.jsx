@@ -22,6 +22,7 @@ import { FaAngleDown, FaAngleUp, FaUserCheck } from "react-icons/fa6";
 
 export default function RecruiterProfile() {
   const { admin } = useAdminSession();
+  const isSuperAdmin = admin?.role === "super_admin";
   const canAssignPlan = admin?.role === "super_admin" || (
     admin?.permissions
       ? admin.permissions.recruiter_profile?.includes("create")
@@ -509,12 +510,14 @@ export default function RecruiterProfile() {
 
             {/* download recruiter  */}
             <div className="recruiter-header-buttons">
-              <button
-                onClick={handleDownload}
-                className="seekerprofile-add-btn"
-              >
-                Download
-              </button>
+              {isSuperAdmin && (
+                <button
+                  onClick={handleDownload}
+                  className="seekerprofile-add-btn"
+                >
+                  Download
+                </button>
+              )}
               <button
                 onClick={() => setSearchModalOpen((prev) => !prev)}
                 className="seekerprofile-search-btn"

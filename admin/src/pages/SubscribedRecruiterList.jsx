@@ -10,8 +10,11 @@ import { MdAutorenew } from "react-icons/md";
 import * as XLSX from "xlsx";
 import { toast } from "react-toastify";
 import ExtendSubscriptionModal from "../editpages/ExtendSubscriptionModal.jsx";
+import { useAdminSession } from "../auth/adminSession";
 
 const SubscribedRecruiterList = () => {
+  const { admin } = useAdminSession();
+  const isSuperAdmin = admin?.role === "super_admin";
   const { loading, subscribed } = useContext(SubscribedContext);
   const { extendSubscription } = useContext(RecruiterSubscriptionContext);
   const { subscriptions } = useSubscriptionPlans();
@@ -207,12 +210,14 @@ const SubscribedRecruiterList = () => {
 
               {/* download recruiter  */}
               <div className="recruiter-header-buttons">
-                <button
-                  onClick={handleDownload}
-                  className="seekerprofile-add-btn"
-                >
-                  Download
-                </button>
+                {isSuperAdmin && (
+                  <button
+                    onClick={handleDownload}
+                    className="seekerprofile-add-btn"
+                  >
+                    Download
+                  </button>
+                )}
                 <button
                   onClick={() => setSearchModalOpen((prev) => !prev)}
                   className="seekerprofile-search-btn"

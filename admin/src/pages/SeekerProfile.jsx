@@ -14,8 +14,11 @@ import { saveAs } from "file-saver";
 import { toast } from "react-toastify";
 import axios from "axios";
 import "./SeekerProfile.css";
+import { useAdminSession } from "../auth/adminSession";
 
 export default function SeekerProfile() {
+  const { admin } = useAdminSession();
+  const isSuperAdmin = admin?.role === "super_admin";
   const { seekers, loading, softdelete } = useContext(SeekerProfileContext);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -513,9 +516,11 @@ export default function SeekerProfile() {
       <div className="seekerprofile-section-header">
         <h2>Seeker Profiles List ({filteredSeekers.length})</h2>
         <div className="seekerprofile-header-buttons">
-          <button onClick={handleDownload} className="seekerprofile-add-btn">
-            Download
-          </button>
+          {isSuperAdmin && (
+            <button onClick={handleDownload} className="seekerprofile-add-btn">
+              Download
+            </button>
+          )}
           <button
             onClick={() => setSearchModalOpen((prev) => !prev)}
             className="seekerprofile-search-btn"
